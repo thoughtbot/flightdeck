@@ -151,12 +151,12 @@ module "prometheus_service_account_role" {
   count  = var.prometheus_data_source["name"] == null ? 0 : 1
   source = "./modules/prometheus-service-account-role"
 
-  aws_namespace        = [module.cluster_name.full]
-  aws_tags             = var.aws_tags
-  k8s_namespace        = "kube-prometheus-stack"
-  oidc_issuer          = data.aws_ssm_parameter.oidc_issuer.value
-  workspace_account_id = local.monitoring_account_id
-  workspace_name       = var.prometheus_data_source["name"]
+  aws_namespace      = [module.cluster_name.full]
+  aws_tags           = var.aws_tags
+  ingestion_role_arn = var.prometheus_data_source["role_arn"]
+  k8s_namespace      = "kube-prometheus-stack"
+  oidc_issuer        = data.aws_ssm_parameter.oidc_issuer.value
+  workspace_name     = var.prometheus_data_source["name"]
 }
 
 module "ebs_csi_driver_service_account_role" {
@@ -217,8 +217,6 @@ data "aws_ssm_parameter" "opsgenie_api_key" {
 
   name = var.opsgenie_parameter
 }
-
-data "aws_caller_identity" "this" {}
 
 data "aws_region" "current" {}
 
@@ -457,11 +455,6 @@ locals {
       }
     })
   ]
-
-  monitoring_account_id = coalesce(
-    var.monitoring_account_id,
-    data.aws_caller_identity.this.account_id
-  )
 
   node_roles = [data.aws_ssm_parameter.node_role_arn.value]
 

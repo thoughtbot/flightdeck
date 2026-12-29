@@ -10,6 +10,11 @@ variable "aws_tags" {
   default     = {}
 }
 
+variable "ingestion_role_arn" {
+  type        = string
+  description = "ARN of the role Prometheus assumes to write to the workspace"
+}
+
 variable "k8s_namespace" {
   type        = string
   description = "Kubernetes namespace in which resources should be created"
@@ -30,11 +35,6 @@ variable "service_account_name" {
   type        = string
   description = "Name for the Prometheus service account"
   default     = "federated-prometheus"
-}
-
-variable "workspace_account_id" {
-  type        = string
-  description = "ID of the account in which the Prometheus workspace is found"
 }
 
 variable "workspace_name" {
