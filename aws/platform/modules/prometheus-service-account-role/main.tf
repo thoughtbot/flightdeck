@@ -27,7 +27,7 @@ data "aws_iam_policy_document" "this" {
     actions = [
       "sts:AssumeRole",
     ]
-    resources = ["arn:aws:iam::${var.workspace_account_id}:role/*"]
+    resources = [var.ingestion_role_arn]
     condition {
       test     = "StringEquals"
       variable = "aws:PrincipalTag/prometheus.workspace"

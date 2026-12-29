@@ -218,8 +218,9 @@ variable "prometheus_operator_values" {
   default     = []
 }
 
+# tflint-ignore: terraform_unused_declarations
 variable "monitoring_account_id" {
-  description = "ID of the account in which monitoring resources are found"
+  description = "Deprecated and ignored: the ingestion role in prometheus_data_source is used instead"
   type        = string
   default     = null
 }
